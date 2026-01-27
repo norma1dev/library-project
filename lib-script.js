@@ -1,5 +1,15 @@
 const cardContainer = document.getElementsByClassName("card-container");
+
+
+// ^^^ returns a Nodelist.
 const myLibrary = [];
+
+
+const di0log = document.getElementById("dialog");
+const dialogOpenBtn= document.querySelector('.dialog-opn-btn');
+const dialogClsBtn= document.querySelector('.dialog-cls-btn');
+const dialogSubmitbtn= document.querySelector(".dialog-submit-btn");
+const form = document.querySelector("#book-info-form");
 
 
 function Book (author, title, numberOfPages, read, id) {
@@ -22,6 +32,7 @@ function addToLibrary( author, title, numberOfPages, read) {
 
 
 function displayBook(array){
+   let showDiv;
     array.forEach(element => {
        const newDiv = document.createElement('div');
        newDiv.className= "book-card";
@@ -60,8 +71,48 @@ function displayBook(array){
       fourChild.appendChild(fourGChild);
      
       newDiv.append(oneChild, twoChild, thirdChild, fourChild);
-                   
-      cardContainer[0].append(newDiv);
+      newDiv.setAttribute('data-num-id', element.id);
+      showDiv=newDiv;
     });
+      cardContainer[0].appendChild(showDiv);
    
 }
+
+
+
+
+//dialog
+
+
+dialogOpenBtn.addEventListener("click" , () => {
+    di0log.showModal();
+   
+});
+
+
+dialogClsBtn.addEventListener('click', (e) => {
+    e.preventDefault;
+    di0log.close();
+});
+
+
+dialogSubmitbtn.addEventListener('click', (e) =>{
+    e.preventDefault();
+    // const valueArray = Array.from(bookInfo);
+    // const valueObj= valueArray.reduce((acc,input))
+
+
+    const currentKey = new FormData(form);
+    const formObj = Object.fromEntries(currentKey);
+    // console.log(formObj['book-author']);
+
+
+    addToLibrary(formObj['book-author'], formObj['book-title'], formObj['book-page-count'], formObj['book-read-stat'] );
+
+
+    displayBook(myLibrary);
+    form.reset();
+    di0log.close();
+
+
+});

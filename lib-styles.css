@@ -1,3 +1,4 @@
+CSS
 *, *::before, *::after{
     box-sizing: border-box;
 }
@@ -8,6 +9,7 @@
 
 body{
     height: 100vh;
+    /* background-color: black; */
 }
 
 
@@ -27,18 +29,13 @@ body{
 }
 
 
-.card-container > *{
+.book-card{
+    display: grid;
+    /* justify-content: center; */
     outline: 1px solid red;
     width: 250px;
     height:250px;
     margin: 20px;
-   
-}
-
-
-.book-card{
-    display: grid;
-    /* justify-content: center; */
 }
 
 
@@ -51,4 +48,45 @@ body{
 }
 .book-card span{
     border-bottom: 1px  solid rgb(32, 30, 30);
+}
+
+
+.book-info-div {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+   
+}
+
+
+input[type="text"]{
+    appearance: none;
+    border:none;
+    border-bottom: 1px solid #929191;
+    line-height: 1.45;
+    &:focus{
+        outline: 1px dotted #929191;
+        border: none;    }
+}
+
+
+ 
+
+
+
+
+dialog{
+    align-self: center;
+    justify-self: center;
+   
+    width: 400px;
+}
+
+
+.dialog-title{
+    text-align: center;
+    font-size: x-large;
+    font-weight: 500;
+    padding-bottom: 5px;
+    text-decoration: dotted underline overline #c2bfbf;
 }
