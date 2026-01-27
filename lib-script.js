@@ -10,6 +10,16 @@ const dialogOpenBtn= document.querySelector('.dialog-opn-btn');
 const dialogClsBtn= document.querySelector('.dialog-cls-btn');
 const dialogSubmitbtn= document.querySelector(".dialog-submit-btn");
 const form = document.querySelector("#book-info-form");
+const rmv2Button = document.getElementsByClassName("rmv-btn");
+
+
+function addEventList() {
+    for(let i = 0; i < rmv2Button.length; i++){
+    rmv2Button[i].addEventListener("click", removeB);
+}
+}
+
+
 
 
 function Book (author, title, numberOfPages, read, id) {
@@ -41,16 +51,19 @@ function displayBook(array){
       const twoChild= document.createElement('div');
       const thirdChild= document.createElement('div');
       const fourChild= document.createElement('div');
+      const removeBtn= document.createElement('button');
      
       oneChild.className= "title";
       twoChild.className= "author";
       thirdChild.className="page-count";
       fourChild.className= "read-stat";
+      removeBtn.className = "rmv-btn";
      
       oneChild.textContent= element.title;
       twoChild.textContent= "Author: ";
       thirdChild.textContent="Page Count: ";
       fourChild.textContent="Read: ";
+      removeBtn.textContent = "Remove Book";
      
       const twoGChild= document.createElement('span');
       const thirdGChild= document.createElement('span');
@@ -70,7 +83,7 @@ function displayBook(array){
       thirdChild.appendChild(thirdGChild);
       fourChild.appendChild(fourGChild);
      
-      newDiv.append(oneChild, twoChild, thirdChild, fourChild);
+      newDiv.append(oneChild, twoChild, thirdChild, fourChild, removeBtn);
       newDiv.setAttribute('data-num-id', element.id);
       showDiv=newDiv;
     });
@@ -87,13 +100,13 @@ function displayBook(array){
 dialogOpenBtn.addEventListener("click" , () => {
     di0log.showModal();
    
-});
+})
 
 
 dialogClsBtn.addEventListener('click', (e) => {
     e.preventDefault;
     di0log.close();
-});
+})
 
 
 dialogSubmitbtn.addEventListener('click', (e) =>{
@@ -113,6 +126,39 @@ dialogSubmitbtn.addEventListener('click', (e) =>{
     displayBook(myLibrary);
     form.reset();
     di0log.close();
+    addEventList();
 
 
-});
+})
+ 
+
+
+function removeB(e){
+    e.preventDefault;
+    console.log("working");
+    const currentDiv = this.parentNode;
+    let currentAtt = currentDiv.getAttribute("data-num-id");
+    console.log(currentDiv);
+    console.log(currentAtt);
+
+
+
+
+    for(const curr of myLibrary){
+            console.log(`curr 1 ${curr.id}`);
+
+
+        if(curr.id === currentAtt){
+            console.log(curr.id);
+            let indexCurr= myLibrary.indexOf(curr);
+            myLibrary.splice(indexCurr, 1);
+            currentDiv.remove();
+
+
+            // currentDiv.parentElement.removeChild(currentDiv);
+            // above ^^^^^ does the same thing as currentDiv.remove();
+        }
+    }
+
+
+}
