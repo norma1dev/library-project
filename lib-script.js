@@ -11,11 +11,13 @@ const dialogClsBtn= document.querySelector('.dialog-cls-btn');
 const dialogSubmitbtn= document.querySelector(".dialog-submit-btn");
 const form = document.querySelector("#book-info-form");
 const rmv2Button = document.getElementsByClassName("rmv-btn");
+const chngButton = document.getElementsByClassName("chng-btn");
 
 
 function addEventList() {
     for(let i = 0; i < rmv2Button.length; i++){
     rmv2Button[i].addEventListener("click", removeB);
+    chngButton[i].addEventListener("click", changBtnn);
 }
 }
 
@@ -30,6 +32,21 @@ function Book (author, title, numberOfPages, read, id) {
     this.id = crypto.randomUUID();
 
 
+}
+
+
+Book.prototype.readStatus= function (){
+            console.log("working  readstat")
+
+
+        if(this.read == "read"){
+            this.read = "still reading";
+        }else if(this.read == "still reading"){
+            this.read = "not read";
+        }else{
+           
+            this.read = "read";
+        }
 }
 
 
@@ -52,18 +69,21 @@ function displayBook(array){
       const thirdChild= document.createElement('div');
       const fourChild= document.createElement('div');
       const removeBtn= document.createElement('button');
+      const changeBtn= document.createElement('button');
      
       oneChild.className= "title";
       twoChild.className= "author";
       thirdChild.className="page-count";
       fourChild.className= "read-stat";
       removeBtn.className = "rmv-btn";
+      changeBtn.className= "chng-btn";
      
       oneChild.textContent= element.title;
       twoChild.textContent= "Author: ";
       thirdChild.textContent="Page Count: ";
       fourChild.textContent="Read: ";
       removeBtn.textContent = "Remove Book";
+      changeBtn.textContent = "Update Read";
      
       const twoGChild= document.createElement('span');
       const thirdGChild= document.createElement('span');
@@ -83,7 +103,7 @@ function displayBook(array){
       thirdChild.appendChild(thirdGChild);
       fourChild.appendChild(fourGChild);
      
-      newDiv.append(oneChild, twoChild, thirdChild, fourChild, removeBtn);
+      newDiv.append(oneChild, twoChild, thirdChild, fourChild, changeBtn, removeBtn);
       newDiv.setAttribute('data-num-id', element.id);
       showDiv=newDiv;
     });
@@ -135,21 +155,16 @@ dialogSubmitbtn.addEventListener('click', (e) =>{
 
 function removeB(e){
     e.preventDefault;
-    console.log("working");
     const currentDiv = this.parentNode;
     let currentAtt = currentDiv.getAttribute("data-num-id");
-    console.log(currentDiv);
-    console.log(currentAtt);
+
+
 
 
 
 
     for(const curr of myLibrary){
-            console.log(`curr 1 ${curr.id}`);
-
-
         if(curr.id === currentAtt){
-            console.log(curr.id);
             let indexCurr= myLibrary.indexOf(curr);
             myLibrary.splice(indexCurr, 1);
             currentDiv.remove();
@@ -159,6 +174,30 @@ function removeB(e){
             // above ^^^^^ does the same thing as currentDiv.remove();
         }
     }
+
+
+}
+
+
+// Object.setPrototypeOf(myLibrary, Book);
+
+
+function changBtnn(e){
+    e.preventDefault;
+    const currentDiv = this.parentNode;
+    let currentAtt = currentDiv.getAttribute("data-num-id");
+            console.log("working  changbuttt")
+    const parArr = Array.from(currentDiv.children);
+    for(const curr of myLibrary){
+        if(curr.id === currentAtt){
+            curr.readStatus( );
+            parArr[3].children[0].textContent = curr.read;
+        }
+    }
+
+
+
+
 
 
 }
